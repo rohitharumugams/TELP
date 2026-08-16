@@ -1,0 +1,356 @@
+{
+  "events": 1000,
+  "env": {
+    "python": "3.14.5",
+    "platform": "macOS-26.5-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "processor": "arm"
+  },
+  "experiments": {
+    "A": {
+      "title": "Throughput scaling",
+      "elapsed_s": 0.9286357079981826,
+      "publish": [
+        {
+          "partitions": 1,
+          "events": 1000,
+          "elapsed_s": 0.10409837501356378,
+          "evt_per_s": 9606.297887644281,
+          "latency": {
+            "count": 1000,
+            "p50_ms": 0.09045799379236996,
+            "p95_ms": 0.135856909037102,
+            "p99_ms": 0.21595364174572748,
+            "avg_ms": 0.09855292015708983,
+            "max_ms": 0.35562500124797225,
+            "min_ms": 0.0721250253263861
+          }
+        },
+        {
+          "partitions": 2,
+          "events": 1000,
+          "elapsed_s": 0.09758212498854846,
+          "evt_per_s": 10247.77847497534,
+          "latency": {
+            "count": 1000,
+            "p50_ms": 0.08929149771574885,
+            "p95_ms": 0.1111973091610707,
+            "p99_ms": 0.1492675015470013,
+            "avg_ms": 0.09218185098143294,
+            "max_ms": 0.2944169973488897,
+            "min_ms": 0.07258399273268878
+          }
+        },
+        {
+          "partitions": 4,
+          "events": 1000,
+          "elapsed_s": 0.10161233300459571,
+          "evt_per_s": 9841.325067841637,
+          "latency": {
+            "count": 1000,
+            "p50_ms": 0.09081201278604567,
+            "p95_ms": 0.11658718867693096,
+            "p99_ms": 0.22943833057070145,
+            "avg_ms": 0.09614915904239751,
+            "max_ms": 0.6853330123703927,
+            "min_ms": 0.07366700447164476
+          }
+        }
+      ],
+      "process": [
+        {
+          "workers": 1,
+          "elapsed_s": 0.013507083989679813,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 0,
+          "total_revenue": 0.0,
+          "evt_per_s": 74035.2248319517,
+          "restore_ms": null
+        },
+        {
+          "workers": 2,
+          "elapsed_s": 0.08235070799128152,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 0,
+          "total_revenue": 0.0,
+          "evt_per_s": 12143.186432663944,
+          "restore_ms": null
+        }
+      ]
+    },
+    "B": {
+      "title": "Publish latency",
+      "elapsed_s": 0.1440700409875717,
+      "publish": {
+        "events": 1000,
+        "elapsed_s": 0.13808916602283716,
+        "evt_per_s": 7241.697729093535,
+        "latency": {
+          "count": 1000,
+          "p50_ms": 0.09568750101607293,
+          "p95_ms": 0.19508125114953137,
+          "p99_ms": 0.4436720872763538,
+          "avg_ms": 0.1316696700232569,
+          "max_ms": 7.276124990312383,
+          "min_ms": 0.08045800495892763
+        }
+      }
+    },
+    "C": {
+      "title": "Consumer lag drain",
+      "elapsed_s": 0.14089454201166518,
+      "publish": {
+        "events": 1000,
+        "elapsed_s": 0.10037012500106357,
+        "evt_per_s": 9963.123987236277,
+        "latency": {
+          "count": 1000,
+          "p50_ms": 0.09016698459163308,
+          "p95_ms": 0.11951250635320321,
+          "p99_ms": 0.21632225514622402,
+          "avg_ms": 0.0949956415570341,
+          "max_ms": 0.3158750187139958,
+          "min_ms": 0.0772500061430037
+        }
+      },
+      "process": {
+        "workers": 1,
+        "elapsed_s": 0.017032875010045245,
+        "records": 1000,
+        "purchases": 718,
+        "late_events": 0,
+        "dropped_late": 0,
+        "windows_updated": 0,
+        "checkpoints": 1,
+        "total_revenue": 0.0,
+        "evt_per_s": 58709.9946080884,
+        "restore_ms": null
+      },
+      "max_lag": 1000,
+      "final_lag": 0,
+      "time_to_zero_ms": 23.711999994702637,
+      "samples": 3
+    },
+    "D": {
+      "title": "Leader failover",
+      "elapsed_s": 0.8330500829906669,
+      "pre_failover_events": 80,
+      "new_leader": "n2",
+      "failover_detect_ms": 364.7362919873558,
+      "first_publish_ms": 364.7362919873558,
+      "ok": true
+    },
+    "E": {
+      "title": "Late-event fraction",
+      "elapsed_s": 0.4255656669847667,
+      "rows": [
+        {
+          "late_fraction": 0.0,
+          "publish": {
+            "events": 1000,
+            "elapsed_s": 0.12759495800128207,
+            "evt_per_s": 7837.300279451106,
+            "latency": {
+              "count": 1000,
+              "p50_ms": 0.1002080098260194,
+              "p95_ms": 0.20800173660973084,
+              "p99_ms": 0.54151725693373,
+              "avg_ms": 0.12056839800789021,
+              "max_ms": 1.188042020658031,
+              "min_ms": 0.07762497989460826
+            }
+          },
+          "process": {
+            "workers": 1,
+            "elapsed_s": 0.019156374997692183,
+            "records": 1000,
+            "purchases": 715,
+            "late_events": 0,
+            "dropped_late": 0,
+            "windows_updated": 0,
+            "checkpoints": 1,
+            "total_revenue": 10289.76,
+            "evt_per_s": 52201.94322362517,
+            "restore_ms": null
+          }
+        },
+        {
+          "late_fraction": 0.05,
+          "publish": {
+            "events": 1000,
+            "elapsed_s": 0.10301658397656865,
+            "evt_per_s": 9707.174916879909,
+            "latency": {
+              "count": 1000,
+              "p50_ms": 0.09222948574461043,
+              "p95_ms": 0.12041213922202579,
+              "p99_ms": 0.21450565633131186,
+              "avg_ms": 0.09761821597930975,
+              "max_ms": 0.43483299668878317,
+              "min_ms": 0.0779579859226942
+            }
+          },
+          "process": {
+            "workers": 1,
+            "elapsed_s": 0.01773812499595806,
+            "records": 1000,
+            "purchases": 686,
+            "late_events": 18,
+            "dropped_late": 0,
+            "windows_updated": 18,
+            "checkpoints": 1,
+            "total_revenue": 9763.45,
+            "evt_per_s": 56375.74434884563,
+            "restore_ms": null
+          }
+        },
+        {
+          "late_fraction": 0.25,
+          "publish": {
+            "events": 1000,
+            "elapsed_s": 0.10182870799326338,
+            "evt_per_s": 9820.413316705897,
+            "latency": {
+              "count": 1000,
+              "p50_ms": 0.0908339861780405,
+              "p95_ms": 0.11973810323979703,
+              "p99_ms": 0.22356698173098263,
+              "avg_ms": 0.09633827744983137,
+              "max_ms": 0.5027080187574029,
+              "min_ms": 0.07754101534374058
+            }
+          },
+          "process": {
+            "workers": 1,
+            "elapsed_s": 0.01789829198969528,
+            "records": 1000,
+            "purchases": 701,
+            "late_events": 139,
+            "dropped_late": 0,
+            "windows_updated": 139,
+            "checkpoints": 1,
+            "total_revenue": 9806.98,
+            "evt_per_s": 55871.252998651355,
+            "restore_ms": null
+          }
+        }
+      ]
+    },
+    "F": {
+      "title": "Checkpoint interval + crash restore",
+      "elapsed_s": 2.383609999989858,
+      "intervals": [
+        {
+          "checkpoint_every": 10,
+          "workers": 1,
+          "elapsed_s": 0.15576979200704955,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 100,
+          "total_revenue": 0.0,
+          "evt_per_s": 6419.729956079956,
+          "restore_ms": null
+        },
+        {
+          "checkpoint_every": 50,
+          "workers": 1,
+          "elapsed_s": 0.0536167919926811,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 20,
+          "total_revenue": 0.0,
+          "evt_per_s": 18650.873408026797,
+          "restore_ms": null
+        },
+        {
+          "checkpoint_every": 200,
+          "workers": 1,
+          "elapsed_s": 0.021014916012063622,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 5,
+          "total_revenue": 0.0,
+          "evt_per_s": 47585.24846951325,
+          "restore_ms": null
+        },
+        {
+          "checkpoint_every": 0,
+          "workers": 1,
+          "elapsed_s": 0.013158791000023484,
+          "records": 1000,
+          "purchases": 718,
+          "late_events": 0,
+          "dropped_late": 0,
+          "windows_updated": 0,
+          "checkpoints": 0,
+          "total_revenue": 0.0,
+          "evt_per_s": 75994.82353646435,
+          "restore_ms": null
+        }
+      ],
+      "crash_restore": {
+        "events": 1000,
+        "crash_after": 500,
+        "restore_ms": 0.10654100333340466,
+        "start_ms": 3.3663749927654862,
+        "purchases": 1000,
+        "duplicates_skipped": 0,
+        "total_revenue": 14088.81
+      }
+    },
+    "G": {
+      "title": "Backpressure on/off",
+      "elapsed_s": 1.7548708749818616,
+      "off": {
+        "max_lag": 0,
+        "events": 80,
+        "consumed": 80,
+        "produce_s": 0.015834624995477498,
+        "total_s": 0.8830634579935577,
+        "produce_evt_per_s": 5052.219425647824,
+        "backpressure_waits": 0,
+        "rejects": 0
+      },
+      "on": {
+        "max_lag": 16,
+        "events": 80,
+        "consumed": 80,
+        "produce_s": 0.6729832909768447,
+        "total_s": 0.8624002909928095,
+        "produce_evt_per_s": 118.87367943991428,
+        "backpressure_waits": 60,
+        "rejects": 60
+      },
+      "cap": 16
+    },
+    "H": {
+      "title": "Kafka comparison",
+      "elapsed_s": 0.037316625006496906,
+      "telp": {
+        "events": 200,
+        "elapsed_s": 0.03214737499365583,
+        "evt_per_s": 6221.34777845685
+      },
+      "kafka": null,
+      "skipped": "kafka-python not installed (pip install 'telp[kafka]')"
+    }
+  },
+  "total_elapsed_s": 6.648056625010213
+}

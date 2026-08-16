@@ -1,0 +1,167 @@
+services:
+  broker:
+    build: .
+    command:
+      - telp
+      - broker
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "9092"
+      - --data-dir
+      - /data/broker
+      - --max-lag
+      - "5000"
+      - --metrics-port
+      - "9102"
+    ports:
+      - "9092:9092"
+      - "9102:9102"
+    volumes:
+      - ./data/compose:/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9102/health')",
+        ]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    build: .
+    restart: "no"
+    command:
+      - telp
+      - gen
+      - --host
+      - broker
+      - --port
+      - "9092"
+      - --topic
+      - purchases
+      - --partitions
+      - "4"
+      - --events
+      - "0"
+      - --schema
+    depends_on:
+      broker:
+        condition: service_healthy
+
+  processor:
+    build: .
+    command:
+      - telp
+      - process
+      - --host
+      - broker
+      - --port
+      - "9092"
+      - --topic
+      - purchases
+      - --group
+      - revenue
+      - --from-beginning
+      - --window
+      - tumbling
+      - --window-ms
+      - "5000"
+      - --state-dir
+      - /data/state
+      - --sqlite
+      - /data/hot.db
+      - --lake-dir
+      - /data/lake/events
+      - --metrics-port
+      - "9103"
+    ports:
+      - "9103:9103"
+    volumes:
+      - ./data/compose:/data
+    depends_on:
+      broker:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9103/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  generator:
+    build: .
+    command:
+      - sh
+      - -c
+      - |
+        while true; do
+          telp gen --host broker --port 9092 --topic purchases --partitions 4 \
+            --events 200 --rate 40 --late-events 0.05 --burstiness low --schema
+          sleep 2
+        done
+    depends_on:
+      broker:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+
+  dashboard:
+    build: .
+    command:
+      - telp
+      - dashboard
+      - --host
+      - "0.0.0.0"
+      - --port
+      - "8080"
+      - --broker-host
+      - broker
+      - --broker-port
+      - "9092"
+      - --sqlite
+      - /data/hot.db
+      - --lake
+      - /data/lake/events
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data/compose:/data
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./configs/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      - broker
+      - processor
+      - dashboard

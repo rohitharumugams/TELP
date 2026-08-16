@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: telp-broker
+    static_configs:
+      - targets: ["broker:9102"]
+        labels:
+          service: broker
+
+  - job_name: telp-processor
+    static_configs:
+      - targets: ["processor:9103"]
+        labels:
+          service: processor
+
+  - job_name: telp-dashboard
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["dashboard:8080"]
+        labels:
+          service: dashboard
